@@ -237,7 +237,9 @@ jobs:
             cuda)
               backend_args+=(
                 "-DSD_CUDA=ON"
-                "-DCMAKE_CUDA_ARCHITECTURES=75-virtual;80-virtual;86-real;89-real;90-virtual;120a-real;121a-real"
+                # Compiled code for every generation, since a driver older than the
+                # toolkit can't compile its PTX.
+                "-DCMAKE_CUDA_ARCHITECTURES=75;80;86-real;89-real;90;120a-real;121a-real"
               )
               ;;
             hip)
