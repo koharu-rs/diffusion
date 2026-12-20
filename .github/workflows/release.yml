@@ -252,9 +252,13 @@ jobs:
                 "-DCMAKE_C_COMPILER=clang$suffix"
                 "-DCMAKE_CXX_COMPILER=clang++$suffix"
               )
+              # Compressed, since every GPU target's kernels are near copies of the
+              # others'. ggml compiles them as HIP on Linux and as C++ on Windows.
               if [[ "$RUNNER_OS" == Linux ]]; then
+                backend_args+=("-DCMAKE_HIP_FLAGS=--offload-compress")
                 backend_args+=("-DGPU_TARGETS=gfx908;gfx90a;gfx942;gfx950;gfx1010;gfx1011;gfx1012;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1036;gfx1100;gfx1101;gfx1102;gfx1150;gfx1151;gfx1152;gfx1200;gfx1201")
               else
+                backend_args+=("-DCMAKE_CXX_FLAGS=--offload-compress")
                 backend_args+=("-DGPU_TARGETS=gfx1010;gfx1011;gfx1012;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1036;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1200;gfx1201")
               fi
               ;;
