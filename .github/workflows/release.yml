@@ -140,13 +140,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install ROCm 10.0
+      - name: Install ROCm 10.2
         if: matrix.backend == 'hip'
         shell: bash
         run: |
           python -m pip install \
             --index-url https://stable.repo.amd.com/rocm/whl-next/ \
-            "rocm[libraries,devel]==10.0.0"
+            "rocm[libraries,devel]==10.2.0"
           rocm-sdk init
 
           rocm_root=$(rocm-sdk path --root)
